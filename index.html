@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI VIBE 2026 — Khóa đào tạo nội bộ VTNet hướng dẫn thiết kế Slide cơ bản & nâng cao bằng AI. Thứ 6, 08/05/2026. Hạn đăng ký 06/05/2026.">
+<meta property="og:title" content="AI VIBE 2026 — Hướng dẫn tạo Slide bằng AI | Viettel Networks">
+<meta property="og:description" content="Khóa đào tạo nội bộ VTNet — Tạo slide, Skill Claude, Landing Page. Đăng ký trước 06/05/2026.">
+<title>AI VIBE 2026 — Hướng dẫn tạo Slide bằng AI | Viettel Networks</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<!-- Google Fonts: Be Vietnam Pro + Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          vred: '#E30613',
+          'vred-dark': '#B30000',
+          'vred-light': '#FF4D58',
+          'vblack': '#0A0A0A',
+          'vdark': '#1A1A1A',
+          'vgray1': '#4A4A4A',
+          'vgray2': '#7F7F7F',
+          'vgray3': '#CCCCCC',
+          'vgray4': '#F5F5F5',
+          'navy': '#1A1F3A',
+        },
+        fontFamily: {
+          heading: ['"Be Vietnam Pro"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          'cta': '0 8px 28px -4px rgba(227,6,19,0.45)',
+          'cta-hover': '0 16px 40px -6px rgba(227,6,19,0.6)',
+          'card': '0 4px 24px -4px rgba(10,10,10,0.08)',
+          'card-hover': '0 12px 36px -6px rgba(10,10,10,0.16)',
+          'nav': '0 2px 12px -2px rgba(10,10,10,0.08)',
+        },
+        animation: {
+          'bounce-slow': 'bounce 2s infinite',
+          'fade-up': 'fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) forwards',
+          'count-pulse': 'countPulse 0.3s ease-out',
+        },
+        keyframes: {
+          fadeUp: { '0%': { opacity:'0', transform:'translateY(24px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+          countPulse: { '0%': { transform:'scale(1.2)' }, '100%': { transform:'scale(1)' } },
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: #0A0A0A; background: #fff; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Be Vietnam Pro', sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+
+  /* Fade-in animation trigger */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Particle background */
+  .hero-bg { background: linear-gradient(135deg, #0A0A0A 0%, #1A1F3A 60%, #2D0A10 100%); position: relative; overflow: hidden; }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(227,6,19,0.15) 1px, transparent 0);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(227,6,19,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Animated glow ring */
+  @keyframes glowRing {
+    0%,100% { box-shadow: 0 0 0 0 rgba(227,6,19,0.4); }
+    50% { box-shadow: 0 0 0 14px rgba(227,6,19,0); }
+  }
+  .glow-ring { animation: glowRing 2.5s ease-in-out infinite; }
+
+  /* Step connector */
+  .step-connector { position: relative; }
+  .step-connector::after {
+    content: ''; position: absolute; top: 28px; left: calc(50% + 28px);
+    width: calc(100% - 56px); height: 2px;
+    background: linear-gradient(90deg, #E30613, rgba(227,6,19,0.2));
+  }
+  .step-connector:last-child::after { display: none; }
+
+  /* FAQ accordion */
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s; }
+  .faq-answer.open { max-height: 400px; padding-top: 12px; padding-bottom: 16px; }
+  .faq-icon { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+  .faq-icon.open { transform: rotate(45deg); }
+
+  /* Countdown unit */
+  .countdown-unit { background: rgba(255,255,255,0.08); border: 1px solid rgba(227,6,19,0.3); border-radius: 12px; }
+
+  /* Mobile nav */
+  .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+  .mobile-menu.open { max-height: 400px; }
+
+  /* Sticky bar */
+  #sticky-bar { transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+  #sticky-bar.visible { transform: translateY(0); }
+
+  /* FOMO toast */
+  #fomo-toast { transform: translateX(110%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+  #fomo-toast.visible { transform: translateX(0); }
+
+  /* Highlight AI text */
+  .ai-highlight { color: #E30613; position: relative; }
+  .ai-highlight::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 3px; background: #E30613; border-radius: 2px;
+  }
+
+  /* Trust bar icon circle */
+  .trust-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(227,6,19,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* Logo strip */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-inner { animation: marquee 18s linear infinite; }
+  .marquee-inner:hover { animation-play-state: paused; }
+
+  /* Red accent bar for sections */
+  .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E30613; margin-bottom: 12px; }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: #E30613; border-radius: 2px; }
+
+  /* Card hover */
+  .benefit-card { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+  .benefit-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 16px 40px -8px rgba(10,10,10,0.14); }
+
+  /* Zigzag img placeholder */
+  .img-placeholder { background: linear-gradient(135deg, #f0f0f0, #e0e0e0); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #999; font-style: italic; text-align: center; padding: 24px; min-height: 240px; border: 2px dashed #ccc; }
+
+  /* Form input */
+  input:focus, select:focus, textarea:focus { outline: 2px solid #E30613; outline-offset: 1px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f5f5f5; }
+  ::-webkit-scrollbar-thumb { background: #E30613; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.01 — THANH ĐIỀU HƯỚNG (NAV)                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300" role="banner">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 flex-shrink-0" aria-label="AI VIBE 2026 trang chủ">
+        <div class="w-8 h-8 bg-vred rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="text-white font-heading font-black text-sm leading-none">V</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-heading font-black text-vblack text-sm tracking-tight">AI VIBE <span class="text-vred">2026</span></div>
+          <div class="text-vgray2 text-[10px] font-medium tracking-wide">Viettel Networks</div>
+        </div>
+        <!-- Placeholder note: Thay bằng <img src="logo-vtnet.svg" alt="Viettel Networks" class="h-9"> khi có logo -->
+      </a>
+
+      <!-- Menu desktop -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8" role="navigation" aria-label="Menu chính">
+        <a href="#gioi-thieu" class="text-vgray1 hover:text-vred font-medium text-sm transition-colors duration-200">Giới thiệu</a>
+        <a href="#noi-dung" class="text-vgray1 hover:text-vred font-medium text-sm transition-colors duration-200">Nội dung</a>
+        <a href="#quyen-loi" class="text-vgray1 hover:text-vred font-medium text-sm transition-colors duration-200">Quyền lợi</a>
+        <a href="#faq" class="text-vgray1 hover:text-vred font-medium text-sm transition-colors duration-200">FAQ</a>
+        <a href="#lien-he" class="text-vgray1 hover:text-vred font-medium text-sm transition-colors duration-200">Liên hệ</a>
+      </nav>
+
+      <!-- Right: SĐT + CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="tel:0989208017" class="flex items-center gap-1.5 text-vgray1 hover:text-vred text-sm font-medium transition-colors duration-200" aria-label="Gọi ngay 0989 208 017">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>0989 208 017</span>
+        </a>
+        <a href="#dang-ky" class="inline-flex items-center gap-1.5 bg-vred hover:bg-vred-dark text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:scale-[1.02] shadow-cta hover:shadow-cta-hover">
+          Đăng ký ngay
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Hamburger mobile -->
+      <button id="hamburger" class="lg:hidden p-2 rounded-lg text-vgray1 hover:text-vred hover:bg-vgray4 transition-colors" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="w-6 h-6" id="hamburger-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu lg:hidden" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <div class="border-t border-vgray3 py-3 flex flex-col gap-1">
+        <a href="#gioi-thieu" class="mobile-link px-3 py-2.5 rounded-lg text-vgray1 hover:bg-vgray4 hover:text-vred font-medium text-sm transition-colors">Giới thiệu</a>
+        <a href="#noi-dung" class="mobile-link px-3 py-2.5 rounded-lg text-vgray1 hover:bg-vgray4 hover:text-vred font-medium text-sm transition-colors">Nội dung</a>
+        <a href="#quyen-loi" class="mobile-link px-3 py-2.5 rounded-lg text-vgray1 hover:bg-vgray4 hover:text-vred font-medium text-sm transition-colors">Quyền lợi</a>
+        <a href="#faq" class="mobile-link px-3 py-2.5 rounded-lg text-vgray1 hover:bg-vgray4 hover:text-vred font-medium text-sm transition-colors">FAQ</a>
+        <a href="#lien-he" class="mobile-link px-3 py-2.5 rounded-lg text-vgray1 hover:bg-vgray4 hover:text-vred font-medium text-sm transition-colors">Liên hệ</a>
+        <div class="pt-2 border-t border-vgray3 mt-1 flex flex-col gap-2">
+          <a href="tel:0989208017" class="flex items-center gap-2 px-3 py-2.5 text-vgray1 font-medium text-sm">
+            <i data-lucide="phone" class="w-4 h-4 text-vred"></i>0989 208 017
+          </a>
+          <a href="#dang-ky" class="mobile-link bg-vred hover:bg-vred-dark text-white font-bold text-sm px-4 py-3 rounded-lg text-center transition-colors">
+            Đăng ký ngay →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.02 — HERO SECTION                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="gioi-thieu" class="hero-bg min-h-screen flex items-center pt-16" aria-labelledby="hero-h1">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full relative z-10">
+    <div class="grid lg:grid-cols-[55%_45%] gap-12 lg:gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <!-- Eyebrow -->
+        <div class="reveal inline-flex items-center gap-2 bg-vred/10 border border-vred/30 text-vred text-xs font-bold px-4 py-2 rounded-full mb-6 tracking-widest uppercase">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 flex-shrink-0"></i>
+          <span>Thứ 6, 08/05/2026 · 8h30 – 12h00 · Blended Learning</span>
+        </div>
+
+        <!-- H1 -->
+        <h1 id="hero-h1" class="reveal reveal-delay-1 text-white font-heading font-black text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] leading-[1.05] mb-6">
+          HƯỚNG DẪN<br>TẠO SLIDE BẰNG<br>
+          <span class="ai-highlight text-vred">AI</span><span class="text-white"> — CƠ BẢN</span><br>
+          <span class="text-white">&amp; NÂNG CAO</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="reveal reveal-delay-2 text-white/70 text-lg lg:text-xl leading-relaxed mb-8 max-w-xl">
+          Khóa đào tạo nội bộ dành cho CBCNV VTNet muốn làm chủ công cụ AI trong công việc — từ tạo slide chuyên nghiệp đến xây dựng landing page.
+        </p>
+
+        <!-- CTAs -->
+        <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-3 mb-8">
+          <a href="#dang-ky" class="glow-ring inline-flex items-center justify-center gap-2 bg-vred hover:bg-vred-dark text-white font-bold text-lg px-8 py-4 rounded-xl transition-all duration-200 hover:scale-[1.02] shadow-cta hover:shadow-cta-hover">
+            Đăng ký tham gia
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#noi-dung" class="inline-flex items-center justify-center gap-2 border-2 border-vred text-vred hover:bg-vred/10 font-bold text-lg px-8 py-4 rounded-xl transition-all duration-200">
+            Xem nội dung
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- Badge + social proof -->
+        <div class="reveal reveal-delay-4 flex flex-wrap gap-3 items-center">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/90 text-sm font-medium px-4 py-2 rounded-full">
+            <i data-lucide="award" class="w-4 h-4 text-vred"></i>
+            Có chứng nhận hoàn thành nội bộ
+          </div>
+          <!-- Social proof mini: Thay text khi có số thực tế -->
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/70 text-sm px-4 py-2 rounded-full">
+            <i data-lucide="users" class="w-4 h-4 text-vred/80"></i>
+            <span id="social-proof-text">Đăng ký ngay trước 06/05</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual placeholder -->
+      <div class="reveal reveal-delay-2 hidden lg:flex justify-center items-center">
+        <div class="relative w-full max-w-lg">
+          <!-- Decorative glow -->
+          <div class="absolute -inset-8 bg-vred/10 rounded-full blur-3xl"></div>
+          <!-- Mock laptop/slide frame -->
+          <div class="relative bg-navy/80 backdrop-blur border border-white/10 rounded-2xl p-5 shadow-2xl">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-3 h-3 rounded-full bg-vred/70"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+              <div class="flex-1 mx-3 h-6 bg-white/10 rounded-lg"></div>
+            </div>
+            <!-- Slide mockup area -->
+            <div class="bg-gradient-to-br from-vred to-vred-dark rounded-xl p-6 aspect-video flex flex-col justify-between min-h-[200px]">
+              <div>
+                <div class="text-white/60 text-xs font-bold tracking-widest uppercase mb-2">VIETTEL NETWORKS</div>
+                <div class="text-white font-heading font-black text-2xl leading-tight mb-1">Báo Cáo Tuần</div>
+                <div class="text-white font-heading font-bold text-lg opacity-80">Phòng Kỹ Thuật</div>
+              </div>
+              <div class="flex gap-2">
+                <div class="h-2 bg-white/30 rounded-full flex-1"></div>
+                <div class="h-2 bg-white/20 rounded-full flex-[2]"></div>
+                <div class="h-2 bg-white/30 rounded-full w-12"></div>
+              </div>
+            </div>
+            <!-- AI badge -->
+            <div class="absolute -bottom-3 -right-3 bg-vred text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+              ✨ Made with AI
+            </div>
+          </div>
+          <!-- Floating tools -->
+          <div class="absolute -top-4 -left-6 bg-white rounded-xl shadow-xl px-3 py-2 flex items-center gap-2 text-xs font-bold">
+            <span class="text-lg">⚡</span> Claude Skill
+          </div>
+          <div class="absolute -bottom-4 -left-2 bg-white rounded-xl shadow-xl px-3 py-2 flex items-center gap-2 text-xs font-bold">
+            <span class="text-lg">🌐</span> Landing Page
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll arrow -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow">
+      <a href="#trust" aria-label="Cuộn xuống">
+        <i data-lucide="chevrons-down" class="w-7 h-7 text-white/40 hover:text-vred transition-colors"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.03 — THANH CHỨNG MINH UY TÍN (TRUST BAR)               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="trust" class="bg-vgray4 border-y border-vgray3 py-10" aria-label="Thông tin chương trình">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 3 Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+      <div class="reveal flex items-center gap-4 bg-white rounded-2xl p-5 shadow-card">
+        <div class="trust-icon"><i data-lucide="clock" class="w-6 h-6 text-vred"></i></div>
+        <div>
+          <div class="font-heading font-black text-3xl text-vblack counter" data-target="35" data-decimal>3.5</div>
+          <div class="text-vgray1 text-sm font-medium">Giờ thực hành thực tế</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 flex items-center gap-4 bg-white rounded-2xl p-5 shadow-card">
+        <div class="trust-icon"><i data-lucide="layers" class="w-6 h-6 text-vred"></i></div>
+        <div>
+          <div class="font-heading font-black text-3xl text-vblack counter" data-target="2">0</div>
+          <div class="text-vgray1 text-sm font-medium">Sản phẩm thực tế</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 flex items-center gap-4 bg-white rounded-2xl p-5 shadow-card">
+        <div class="trust-icon"><i data-lucide="badge-check" class="w-6 h-6 text-vred"></i></div>
+        <div>
+          <div class="font-heading font-black text-3xl text-vblack counter" data-target="1">0</div>
+          <div class="text-vgray1 text-sm font-medium">Chứng nhận nội bộ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Tools strip -->
+    <div class="text-center mb-4">
+      <p class="text-vgray2 text-xs font-bold tracking-widest uppercase">Công cụ AI sẽ sử dụng trong khóa học</p>
+    </div>
+    <div class="overflow-hidden">
+      <div class="flex gap-8 marquee-inner items-center">
+        <!-- Duplicate for seamless loop -->
+        <div class="flex gap-8 items-center flex-shrink-0">
+          <div class="ai-tool-badge">Claude</div>
+          <div class="ai-tool-badge">Gemini</div>
+          <div class="ai-tool-badge">Canva</div>
+          <div class="ai-tool-badge">NotebookLM</div>
+          <div class="ai-tool-badge">GitHub</div>
+          <div class="ai-tool-badge">PowerPoint</div>
+        </div>
+        <div class="flex gap-8 items-center flex-shrink-0">
+          <div class="ai-tool-badge">Claude</div>
+          <div class="ai-tool-badge">Gemini</div>
+          <div class="ai-tool-badge">Canva</div>
+          <div class="ai-tool-badge">NotebookLM</div>
+          <div class="ai-tool-badge">GitHub</div>
+          <div class="ai-tool-badge">PowerPoint</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .ai-tool-badge { background: white; border: 1px solid #e5e5e5; border-radius: 100px; padding: 8px 20px; font-size: 13px; font-weight: 700; color: #4A4A4A; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: border-color 0.2s, color 0.2s; }
+  .ai-tool-badge:hover { border-color: #E30613; color: #E30613; }
+</style>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.04 — LỢI ÍCH CỐT LÕI                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="loi-ich" class="bg-white py-20 lg:py-28" aria-labelledby="benefit-h2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <div class="section-label justify-center">Lợi ích</div>
+      <h2 id="benefit-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack mb-4">Tại sao bạn nên tham gia?</h2>
+      <p class="text-vgray1 text-lg max-w-2xl mx-auto">Không chỉ học lý thuyết — bạn sẽ có sản phẩm thực tế ngay sau buổi học.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6 lg:gap-8">
+      <!-- Card 1 -->
+      <div class="reveal benefit-card bg-white border border-vgray3 rounded-2xl p-7 shadow-card">
+        <div class="w-12 h-12 bg-vred/10 rounded-xl flex items-center justify-center text-2xl mb-5">🚀</div>
+        <h3 class="font-heading font-bold text-xl text-vblack mb-3">Làm slide AI như chuyên gia</h3>
+        <p class="text-vgray1 leading-relaxed">Sử dụng Claude, Gemini, NotebookLM để tạo slide chuẩn thương hiệu Viettel — nhanh hơn, đẹp hơn.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="reveal reveal-delay-1 benefit-card bg-white border border-vgray3 rounded-2xl p-7 shadow-card">
+        <div class="w-12 h-12 bg-vred/10 rounded-xl flex items-center justify-center text-2xl mb-5">🧠</div>
+        <h3 class="font-heading font-bold text-xl text-vblack mb-3">Xây dựng Skill Claude của riêng mình</h3>
+        <p class="text-vgray1 leading-relaxed">Tạo ra công cụ AI có thể dùng lại và chia sẻ trong đội nhóm — từ báo cáo, tờ trình đến slide.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="reveal reveal-delay-2 benefit-card bg-white border border-vgray3 rounded-2xl p-7 shadow-card">
+        <div class="w-12 h-12 bg-vred/10 rounded-xl flex items-center justify-center text-2xl mb-5">🌐</div>
+        <h3 class="font-heading font-bold text-xl text-vblack mb-3">Thiết kế Landing Page chuyên nghiệp</h3>
+        <p class="text-vgray1 leading-relaxed">Học cách tạo và public landing page .html lên GitHub — không cần biết code từ trước.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="reveal reveal-delay-3 benefit-card bg-vred text-white rounded-2xl p-7 shadow-cta">
+        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-5">✅</div>
+        <h3 class="font-heading font-bold text-xl mb-3">Đáp ứng KNL & có chứng nhận</h3>
+        <p class="text-white/85 leading-relaxed">Sản phẩm thực tế được chấm điểm bằng AI. Đạt ≥7/10 để nhận chứng nhận hoàn thành nội bộ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.05 — GIỚI THIỆU NỘI DUNG CHƯƠNG TRÌNH                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="noi-dung" class="bg-vgray4 py-20 lg:py-28" aria-labelledby="content-h2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <div class="section-label justify-center">Nội dung</div>
+      <h2 id="content-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack mb-4">Bạn sẽ học được gì?</h2>
+      <p class="text-vgray1 text-lg max-w-2xl mx-auto">3 module thực hành — mỗi module cho ra một kỹ năng hoàn chỉnh.</p>
+    </div>
+
+    <!-- Block 1: Text left, Image right -->
+    <div class="reveal grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20">
+      <div>
+        <div class="inline-block bg-vred/10 text-vred text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Phần Cơ bản</div>
+        <h3 class="font-heading font-bold text-2xl lg:text-3xl text-vblack mb-5">🎨 Tạo Slide từ nội dung sẵn có</h3>
+        <ul class="space-y-3">
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Xây dựng tài liệu chuẩn, có cấu trúc rõ ràng</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Dùng AI (Claude, Gemini, NotebookLM) tạo slide theo thương hiệu Viettel</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Tinh chỉnh và hoàn thiện với Claude for PowerPoint, Canva</li>
+        </ul>
+      </div>
+      <div>
+        <!-- Placeholder: Thay bằng <img src="slide-demo.png" alt="Slide mẫu tạo bằng AI theo thương hiệu Viettel" class="w-full rounded-2xl shadow-xl" loading="lazy"> -->
+        <div class="img-placeholder">
+          <div>
+            <div class="text-3xl mb-3">📊</div>
+            <div class="font-bold text-vgray1 mb-1">Ảnh demo: Slide AI</div>
+            <div>Screenshot slide đẹp tạo bằng AI<br>theo thương hiệu Viettel<br><span class="text-vred font-semibold">[Yêu cầu từ Giảng viên Đỗ Thị Ngát]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Image left, Text right -->
+    <div class="reveal grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20">
+      <div class="order-2 lg:order-1">
+        <!-- Placeholder: Thay bằng <img src="skill-claude-demo.png" alt="Giao diện Claude Skill" class="w-full rounded-2xl shadow-xl" loading="lazy"> -->
+        <div class="img-placeholder">
+          <div>
+            <div class="text-3xl mb-3">⚡</div>
+            <div class="font-bold text-vgray1 mb-1">Ảnh demo: Skill Claude</div>
+            <div>Screenshot giao diện Claude<br>với Skill đang chạy<br><span class="text-vred font-semibold">[Yêu cầu từ Giảng viên]</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="inline-block bg-vred/10 text-vred text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Phần Nâng cao — Module 1</div>
+        <h3 class="font-heading font-bold text-2xl lg:text-3xl text-vblack mb-5">⚡ Skill Claude — Công cụ AI tái sử dụng</h3>
+        <ul class="space-y-3">
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Giới thiệu Skill Claude là gì và tại sao cần</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Quy trình xây dựng Skill từ A–Z: từ chọn tác vụ đến sản phẩm hoàn chỉnh</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Thực hành: slide, báo cáo, công văn, tờ trình</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Block 3: Text left, Image right -->
+    <div class="reveal grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <div class="inline-block bg-vred/10 text-vred text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Phần Nâng cao — Module 2</div>
+        <h3 class="font-heading font-bold text-2xl lg:text-3xl text-vblack mb-5">🌐 Landing Page — Thiết kế &amp; Public</h3>
+        <ul class="space-y-3">
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Tạo Landing Page hoàn chỉnh: CV cá nhân, giới thiệu khóa học</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Bài giảng dạng Landing Page (.html)</li>
+          <li class="flex gap-3 text-vgray1"><span class="text-vred mt-1 flex-shrink-0">▸</span> Hướng dẫn public lên GitHub — miễn phí, chuyên nghiệp</li>
+        </ul>
+      </div>
+      <div>
+        <!-- Placeholder: Thay bằng <img src="landing-page-demo.png" alt="Landing page mẫu từ khóa học" class="w-full rounded-2xl shadow-xl" loading="lazy"> -->
+        <div class="img-placeholder">
+          <div>
+            <div class="text-3xl mb-3">🌐</div>
+            <div class="font-bold text-vgray1 mb-1">Ảnh demo: Landing Page</div>
+            <div>Screenshot landing page mẫu<br>từ khóa học thực tế<br><span class="text-vred font-semibold">[Yêu cầu từ Giảng viên / Học viên]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.06 — CÁCH THỨC HOẠT ĐỘNG / QUY TRÌNH                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="bg-white py-20 lg:py-28" aria-labelledby="process-h2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <div class="section-label justify-center">Lịch trình</div>
+      <h2 id="process-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack mb-4">Bạn sẽ trải qua gì trong 3,5 giờ?</h2>
+    </div>
+
+    <!-- Desktop: Horizontal timeline -->
+    <div class="hidden lg:grid grid-cols-4 gap-6 mb-12">
+      <div class="reveal step-connector text-center">
+        <div class="w-14 h-14 bg-vred text-white font-heading font-black text-2xl rounded-full flex items-center justify-center mx-auto mb-4 shadow-cta">1</div>
+        <div class="text-2xl mb-2">📝</div>
+        <h4 class="font-heading font-bold text-lg text-vblack mb-2">Chuẩn bị &amp; Nhập môn</h4>
+        <p class="text-vgray1 text-sm leading-relaxed">Mang laptop, chuẩn bị tài khoản AI (Gemini, Claude, Canva). Giới thiệu chương trình &amp; mục tiêu.</p>
+      </div>
+      <div class="reveal reveal-delay-1 step-connector text-center">
+        <div class="w-14 h-14 bg-vred text-white font-heading font-black text-2xl rounded-full flex items-center justify-center mx-auto mb-4 shadow-cta">2</div>
+        <div class="text-2xl mb-2">🎨</div>
+        <h4 class="font-heading font-bold text-lg text-vblack mb-2">Tạo Slide với AI</h4>
+        <p class="text-vgray1 text-sm leading-relaxed">Thực hành tạo slide từ nội dung sẵn có bằng Claude, Gemini, NotebookLM — theo thương hiệu Viettel.</p>
+      </div>
+      <div class="reveal reveal-delay-2 step-connector text-center">
+        <div class="w-14 h-14 bg-vred text-white font-heading font-black text-2xl rounded-full flex items-center justify-center mx-auto mb-4 shadow-cta">3</div>
+        <div class="text-2xl mb-2">⚡</div>
+        <h4 class="font-heading font-bold text-lg text-vblack mb-2">Skill &amp; Landing Page</h4>
+        <p class="text-vgray1 text-sm leading-relaxed">Xây dựng Skill Claude tái sử dụng và thiết kế landing page .html, public lên GitHub.</p>
+      </div>
+      <div class="reveal reveal-delay-3 text-center">
+        <div class="w-14 h-14 bg-vred text-white font-heading font-black text-2xl rounded-full flex items-center justify-center mx-auto mb-4 shadow-cta">4</div>
+        <div class="text-2xl mb-2">🏆</div>
+        <h4 class="font-heading font-bold text-lg text-vblack mb-2">Nộp &amp; Chấm điểm AI</h4>
+        <p class="text-vgray1 text-sm leading-relaxed">Nộp sản phẩm thực tế. AI chấm điểm theo tiêu chí định trước. Đạt ≥7/10 nhận chứng nhận.</p>
+      </div>
+    </div>
+
+    <!-- Mobile: Vertical timeline -->
+    <div class="lg:hidden space-y-6 mb-12">
+      <div class="flex gap-5 reveal">
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 bg-vred text-white font-black text-xl rounded-full flex items-center justify-center flex-shrink-0 shadow-cta">1</div>
+          <div class="w-0.5 bg-vred/20 flex-1 mt-2"></div>
+        </div>
+        <div class="pb-6">
+          <h4 class="font-heading font-bold text-lg text-vblack mb-1">📝 Chuẩn bị &amp; Nhập môn</h4>
+          <p class="text-vgray1 text-sm">Mang laptop, chuẩn bị tài khoản AI. Giới thiệu chương trình &amp; mục tiêu.</p>
+        </div>
+      </div>
+      <div class="flex gap-5 reveal reveal-delay-1">
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 bg-vred text-white font-black text-xl rounded-full flex items-center justify-center flex-shrink-0 shadow-cta">2</div>
+          <div class="w-0.5 bg-vred/20 flex-1 mt-2"></div>
+        </div>
+        <div class="pb-6">
+          <h4 class="font-heading font-bold text-lg text-vblack mb-1">🎨 Tạo Slide với AI</h4>
+          <p class="text-vgray1 text-sm">Thực hành tạo slide từ nội dung sẵn có bằng Claude, Gemini, NotebookLM.</p>
+        </div>
+      </div>
+      <div class="flex gap-5 reveal reveal-delay-2">
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 bg-vred text-white font-black text-xl rounded-full flex items-center justify-center flex-shrink-0 shadow-cta">3</div>
+          <div class="w-0.5 bg-vred/20 flex-1 mt-2"></div>
+        </div>
+        <div class="pb-6">
+          <h4 class="font-heading font-bold text-lg text-vblack mb-1">⚡ Skill &amp; Landing Page</h4>
+          <p class="text-vgray1 text-sm">Xây dựng Skill Claude và thiết kế landing page, public lên GitHub.</p>
+        </div>
+      </div>
+      <div class="flex gap-5 reveal reveal-delay-3">
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 bg-vred text-white font-black text-xl rounded-full flex items-center justify-center flex-shrink-0 shadow-cta">4</div>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-lg text-vblack mb-1">🏆 Nộp &amp; Chấm điểm AI</h4>
+          <p class="text-vgray1 text-sm">Nộp sản phẩm. AI chấm điểm. Đạt ≥7/10 nhận chứng nhận.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center reveal">
+      <a href="#dang-ky" class="inline-flex items-center gap-2 bg-vred hover:bg-vred-dark text-white font-bold text-lg px-8 py-4 rounded-xl shadow-cta hover:shadow-cta-hover transition-all duration-200 hover:scale-[1.02]">
+        Sẵn sàng bắt đầu? Đăng ký ngay
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.07 — TESTIMONIAL                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="bg-vgray4 py-20 lg:py-28" aria-labelledby="testimonial-h2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <div class="section-label justify-center">Phản hồi</div>
+      <h2 id="testimonial-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack mb-4">CBCNV nói gì về chương trình?</h2>
+    </div>
+
+    <!-- Placeholder testimonials — Thay bằng dữ liệu thực tế -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal bg-white rounded-2xl p-6 shadow-card border border-vgray3">
+        <div class="flex gap-1 mb-4">
+          <span class="text-yellow-400">★★★★★</span>
+        </div>
+        <blockquote class="text-vgray1 italic leading-relaxed mb-5">
+          "Chương trình rất thiết thực, áp dụng được ngay vào công việc. Từ hôm nay tôi đã có thể tạo slide AI cho báo cáo tuần chỉ trong 15 phút."
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-vred/10 rounded-full flex items-center justify-center font-heading font-black text-vred">N</div>
+          <div>
+            <div class="font-bold text-vblack text-sm">[Tên học viên]</div>
+            <div class="text-vgray2 text-xs">Chức danh · Đơn vị VTNet</div>
+          </div>
+        </div>
+        <div class="mt-3 text-[11px] text-vred font-semibold italic">[CẦN BỔ SUNG: Thay bằng testimonial thực tế]</div>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white rounded-2xl p-6 shadow-card border border-vgray3">
+        <div class="flex gap-1 mb-4">
+          <span class="text-yellow-400">★★★★★</span>
+        </div>
+        <blockquote class="text-vgray1 italic leading-relaxed mb-5">
+          "Lần đầu tiên tôi tạo được landing page trong một buổi học! Skill Claude tiết kiệm cho tôi ít nhất 2 giờ mỗi tuần."
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-vred/10 rounded-full flex items-center justify-center font-heading font-black text-vred">T</div>
+          <div>
+            <div class="font-bold text-vblack text-sm">[Tên học viên]</div>
+            <div class="text-vgray2 text-xs">Chức danh · Đơn vị VTNet</div>
+          </div>
+        </div>
+        <div class="mt-3 text-[11px] text-vred font-semibold italic">[CẦN BỔ SUNG: Thay bằng testimonial thực tế]</div>
+      </div>
+      <div class="reveal reveal-delay-2 bg-vred text-white rounded-2xl p-6 shadow-cta sm:col-span-2 lg:col-span-1">
+        <div class="text-white/60 text-sm font-bold mb-4 uppercase tracking-wider">Từ Giảng viên</div>
+        <blockquote class="font-heading font-bold text-xl leading-snug mb-5 italic">
+          "AI không thay thế bạn — AI giúp bạn làm được những điều chưa bao giờ dám nghĩ đến."
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-heading font-black text-white">Đ</div>
+          <div>
+            <div class="font-bold text-white text-sm">Đ/c Đỗ Thị Ngát</div>
+            <div class="text-white/70 text-xs">Giảng viên · Phòng Nhân sự VTNet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.08 — ĐIỀU KIỆN & QUYỀN LỢI THAM GIA                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="quyen-loi" class="bg-white py-20 lg:py-28" aria-labelledby="conditions-h2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <div class="section-label justify-center">Tham gia</div>
+      <h2 id="conditions-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack mb-4">Điều kiện tham gia &amp; Quyền lợi học viên</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+      <!-- Left: Điều kiện -->
+      <div class="space-y-5">
+        <!-- Yêu cầu đầu vào -->
+        <div class="reveal bg-vgray4 rounded-2xl p-6 border border-vgray3">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="clipboard-check" class="w-5 h-5 text-vred"></i>
+            <h3 class="font-heading font-bold text-lg text-vblack">Yêu cầu đầu vào</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex gap-3 items-start"><span class="text-green-500 font-bold text-lg flex-shrink-0 leading-none mt-0.5">✅</span> <span class="text-vgray1">Là CBCNV VTNet</span></li>
+            <li class="flex gap-3 items-start"><span class="text-green-500 font-bold text-lg flex-shrink-0 leading-none mt-0.5">✅</span> <span class="text-vgray1">Mang theo máy tính cá nhân</span></li>
+            <li class="flex gap-3 items-start"><span class="text-green-500 font-bold text-lg flex-shrink-0 leading-none mt-0.5">✅</span> <span class="text-vgray1">Chuẩn bị tài khoản AI (Gemini, Claude, Canva — có phí càng tốt)</span></li>
+          </ul>
+        </div>
+
+        <!-- Thông tin chương trình -->
+        <div class="reveal reveal-delay-1 bg-vgray4 rounded-2xl p-6 border border-vgray3">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="info" class="w-5 h-5 text-vred"></i>
+            <h3 class="font-heading font-bold text-lg text-vblack">Thông tin chương trình</h3>
+          </div>
+          <ul class="space-y-3 text-vgray1">
+            <li class="flex gap-3 items-start"><span class="text-vred flex-shrink-0">📅</span> Thứ 6, 08/05/2026 · 8h30 – 12h00</li>
+            <li class="flex gap-3 items-start"><span class="text-vred flex-shrink-0">📍</span> Tầng G Tòa nhà Thái Bình + Online Zoom</li>
+            <li class="flex gap-3 items-start"><span class="text-vred flex-shrink-0">⏱</span> Thời lượng: 3,5 giờ</li>
+            <li class="flex gap-3 items-start"><span class="text-vred flex-shrink-0">💰</span>
+              <span>Học phí: <strong class="text-vblack" id="hoc-phi-text">Đang xác nhận — Miễn phí cho CBCNV VTNet</strong>
+              <span class="text-[11px] text-vred ml-1 italic">[CẦN BỔ SUNG: xác nhận chính thức]</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Sản phẩm + Quyền lợi -->
+      <div class="space-y-5">
+        <!-- Sản phẩm đầu ra -->
+        <div class="reveal reveal-delay-1 bg-vblack rounded-2xl p-6 text-white">
+          <div class="flex items-center gap-2 mb-5">
+            <i data-lucide="target" class="w-5 h-5 text-vred"></i>
+            <h3 class="font-heading font-bold text-lg">Sản phẩm đầu ra</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-white/8 rounded-xl px-4 py-3 border border-white/10">
+              <span class="text-white/85 text-sm">📌 01 Slide thiết kế bằng AI <span class="text-white/50 text-xs">(bắt buộc)</span></span>
+              <span class="font-heading font-black text-vred text-lg">8đ</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/8 rounded-xl px-4 py-3 border border-white/10">
+              <span class="text-white/85 text-sm">🎁 01 Landing Page <span class="text-white/50 text-xs">(tùy chọn)</span></span>
+              <span class="font-heading font-black text-vred text-lg">2đ</span>
+            </div>
+            <div class="flex items-center justify-between bg-vred/20 rounded-xl px-4 py-3 border border-vred/40">
+              <span class="text-white font-bold text-sm">⚡ Điểm tối thiểu để nhận chứng nhận</span>
+              <span class="font-heading font-black text-vred text-lg">≥7/10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quyền lợi -->
+        <div class="reveal reveal-delay-2 bg-vgray4 rounded-2xl p-6 border border-vgray3">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="gift" class="w-5 h-5 text-vred"></i>
+            <h3 class="font-heading font-bold text-lg text-vblack">Quyền lợi học viên</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex gap-3 items-start text-vgray1 text-sm"><span class="text-2xl flex-shrink-0 leading-none">🎓</span> <span>Chứng nhận hoàn thành nội bộ khi đạt điểm tối thiểu</span></li>
+            <li class="flex gap-3 items-start text-vgray1 text-sm"><span class="text-2xl flex-shrink-0 leading-none">📄</span> <span>Tài liệu hướng dẫn đầy đủ lý thuyết + thực hành — chỉ cần đọc là làm được ngay</span></li>
+            <li class="flex gap-3 items-start text-vgray1 text-sm"><span class="text-2xl flex-shrink-0 leading-none">📋</span> <span>Bộ template prompt mẫu dùng được liền</span></li>
+            <li class="flex gap-3 items-start text-vgray1 text-sm"><span class="text-2xl flex-shrink-0 leading-none">📦</span> <span>Tài liệu mở rộng Claude: for Excel, for Word, Chrome Extension</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.09 — FAQ                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="faq" class="bg-vgray4 py-20 lg:py-28" aria-labelledby="faq-h2">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <div class="section-label justify-center">FAQ</div>
+      <h2 id="faq-h2" class="font-heading font-black text-3xl lg:text-[44px] text-vblack">Câu hỏi thường gặp</h2>
+    </div>
+
+    <div class="space-y-3" id="faq-list">
+      <div class="reveal faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Khóa học có dành cho người chưa dùng AI bao giờ không?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Có. Khóa học được thiết kế từ cơ bản — không yêu cầu kinh nghiệm AI từ trước.</p></div>
+      </div>
+      <div class="reveal reveal-delay-1 faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Tôi cần chuẩn bị gì trước khi đến?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Mang máy tính và chuẩn bị sẵn tài khoản AI (Gemini, Claude, Canva). Tài khoản có phí sẽ giúp bạn thực hành đầy đủ hơn.</p></div>
+      </div>
+      <div class="reveal reveal-delay-2 faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Tham gia online có thực hành được như offline không?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Có. Hình thức Blended Learning cho phép học viên online tương tác và thực hành đồng thời qua Zoom.</p></div>
+      </div>
+      <div class="reveal reveal-delay-3 faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Sản phẩm đầu ra được chấm như thế nào?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Sản phẩm được chấm tự động bằng AI theo bộ tiêu chí định trước. Điểm tối thiểu đạt là 7/10.</p></div>
+      </div>
+      <div class="reveal faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Sau khóa học tôi nhận được gì?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Chứng nhận hoàn thành nội bộ, tài liệu hướng dẫn đầy đủ, bộ template prompt mẫu dùng ngay, và tài liệu mở rộng về Claude for Excel, Word, Chrome Extension.</p></div>
+      </div>
+      <div class="reveal reveal-delay-1 faq-item bg-white rounded-2xl border border-vgray3 overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left hover:bg-vgray4 transition-colors" aria-expanded="false">
+          <span class="font-heading font-bold text-vblack pr-4">Hạn đăng ký đến khi nào?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-vred flex-shrink-0 faq-icon"></i>
+        </button>
+        <div class="faq-answer px-6"><p class="text-vgray1 leading-relaxed">Hạn cuối đăng ký: ngày <strong>06/05/2026</strong>. Vui lòng đăng ký sớm để đảm bảo suất tham gia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.10 — FINAL CTA + COUNTDOWN                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="dang-ky" class="bg-vblack py-24 lg:py-32 relative overflow-hidden" aria-labelledby="cta-h2">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(227,6,19,0.15),transparent)]"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.03)_1px,transparent_0)] bg-[size:32px_32px]"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Urgency label -->
+    <div class="reveal inline-flex items-center gap-2 bg-vred/20 border border-vred/40 text-vred text-sm font-bold px-4 py-2 rounded-full mb-6">
+      <i data-lucide="alarm-clock" class="w-4 h-4"></i>
+      <span>⏰ Hạn đăng ký: <strong>06/05/2026</strong></span>
+    </div>
+
+    <h2 id="cta-h2" class="reveal font-heading font-black text-4xl lg:text-[52px] text-white mb-4 leading-tight">
+      Đừng bỏ lỡ —<br>Hạn đăng ký <span class="text-vred">06/05/2026!</span>
+    </h2>
+
+    <!-- Countdown -->
+    <div class="reveal reveal-delay-1 flex justify-center gap-3 sm:gap-4 mb-10">
+      <div class="countdown-unit px-4 sm:px-6 py-4 text-center min-w-[70px] sm:min-w-[80px]">
+        <div id="cd-days" class="font-heading font-black text-4xl sm:text-5xl text-white leading-none mb-1">--</div>
+        <div class="text-white/50 text-xs font-bold uppercase tracking-wider">Ngày</div>
+      </div>
+      <div class="text-white/30 text-4xl font-thin self-center leading-none">:</div>
+      <div class="countdown-unit px-4 sm:px-6 py-4 text-center min-w-[70px] sm:min-w-[80px]">
+        <div id="cd-hours" class="font-heading font-black text-4xl sm:text-5xl text-white leading-none mb-1">--</div>
+        <div class="text-white/50 text-xs font-bold uppercase tracking-wider">Giờ</div>
+      </div>
+      <div class="text-white/30 text-4xl font-thin self-center leading-none">:</div>
+      <div class="countdown-unit px-4 sm:px-6 py-4 text-center min-w-[70px] sm:min-w-[80px]">
+        <div id="cd-mins" class="font-heading font-black text-4xl sm:text-5xl text-white leading-none mb-1">--</div>
+        <div class="text-white/50 text-xs font-bold uppercase tracking-wider">Phút</div>
+      </div>
+      <div class="text-white/30 text-4xl font-thin self-center leading-none">:</div>
+      <div class="countdown-unit px-4 sm:px-6 py-4 text-center min-w-[70px] sm:min-w-[80px]">
+        <div id="cd-secs" class="font-heading font-black text-4xl sm:text-5xl text-vred leading-none mb-1">--</div>
+        <div class="text-white/50 text-xs font-bold uppercase tracking-wider">Giây</div>
+      </div>
+    </div>
+
+    <!-- Form đăng ký -->
+    <div class="reveal reveal-delay-2 bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 mb-6 text-left">
+      <h3 class="font-heading font-bold text-white text-xl mb-6 text-center">Điền thông tin đăng ký</h3>
+      <form id="reg-form" novalidate>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="ma-nv" class="block text-white/70 text-sm font-medium mb-1.5">Mã nhân viên <span class="text-vred">*</span></label>
+            <input type="text" id="ma-nv" name="ma_nv" placeholder="VD: VT123456" required
+              class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm transition-all duration-200 focus:bg-white/15">
+          </div>
+          <div>
+            <label for="ho-ten" class="block text-white/70 text-sm font-medium mb-1.5">Họ và tên <span class="text-vred">*</span></label>
+            <input type="text" id="ho-ten" name="ho_ten" placeholder="Nguyễn Văn A" required
+              class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm transition-all duration-200 focus:bg-white/15">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="don-vi" class="block text-white/70 text-sm font-medium mb-1.5">Đơn vị công tác</label>
+            <input type="text" id="don-vi" name="don_vi" placeholder="Phòng / Ban / Đội"
+              class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm transition-all duration-200 focus:bg-white/15">
+          </div>
+          <div>
+            <label for="hinh-thuc" class="block text-white/70 text-sm font-medium mb-1.5">Hình thức tham gia</label>
+            <select id="hinh-thuc" name="hinh_thuc"
+              class="w-full bg-white/10 border border-white/20 text-white rounded-xl px-4 py-3 text-sm transition-all duration-200 focus:bg-white/15 appearance-none">
+              <option value="offline" class="text-vblack">Trực tiếp (Tòa nhà Thái Bình)</option>
+              <option value="online" class="text-vblack">Online (Zoom)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="kinh-nghiem" class="block text-white/70 text-sm font-medium mb-1.5">Kinh nghiệm sử dụng AI hiện tại</label>
+          <select id="kinh-nghiem" name="kinh_nghiem"
+            class="w-full bg-white/10 border border-white/20 text-white rounded-xl px-4 py-3 text-sm transition-all duration-200 focus:bg-white/15 appearance-none">
+            <option value="0" class="text-vblack">Chưa từng dùng AI</option>
+            <option value="1" class="text-vblack">Đã dùng đôi khi (ChatGPT, Gemini…)</option>
+            <option value="2" class="text-vblack">Dùng thường xuyên trong công việc</option>
+            <option value="3" class="text-vblack">Đã có kinh nghiệm Prompt Engineering</option>
+          </select>
+        </div>
+        <button type="submit" id="submit-btn" class="w-full bg-vred hover:bg-vred-dark text-white font-bold text-lg py-4 rounded-xl transition-all duration-200 hover:scale-[1.01] shadow-cta hover:shadow-cta-hover flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          Đăng ký tham gia ngay →
+        </button>
+        <p id="form-msg" class="text-center text-sm mt-3 hidden"></p>
+      </form>
+    </div>
+
+    <!-- Micro-copy -->
+    <div class="reveal reveal-delay-3 flex flex-wrap justify-center gap-4 text-white/50 text-sm">
+      <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> Miễn phí</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> Chứng nhận nội bộ</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> Thực hành 100%</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.12 — FOOTER                                              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<footer id="lien-he" class="bg-vblack border-t border-white/10 pt-14 pb-8" role="contentinfo">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 bg-vred rounded-lg flex items-center justify-center">
+            <span class="text-white font-heading font-black text-base">V</span>
+          </div>
+          <div>
+            <div class="font-heading font-black text-white text-base">AI VIBE <span class="text-vred">2026</span></div>
+            <div class="text-white/40 text-xs">Viettel Networks</div>
+          </div>
+        </div>
+        <!-- Logo note: Thay bằng <img src="logo-vtnet-white.svg" alt="Viettel Networks" class="h-10 mb-4"> -->
+        <p class="text-white/50 text-sm leading-relaxed">
+          Đào tạo nội bộ AI —<br>Vì năng lực số của từng cán bộ.
+        </p>
+      </div>
+
+      <!-- Menu phụ -->
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Điều hướng</h4>
+        <ul class="space-y-2">
+          <li><a href="#gioi-thieu" class="text-white/50 hover:text-vred text-sm transition-colors">Giới thiệu</a></li>
+          <li><a href="#noi-dung" class="text-white/50 hover:text-vred text-sm transition-colors">Nội dung</a></li>
+          <li><a href="#quyen-loi" class="text-white/50 hover:text-vred text-sm transition-colors">Quyền lợi</a></li>
+          <li><a href="#faq" class="text-white/50 hover:text-vred text-sm transition-colors">FAQ</a></li>
+          <li><a href="#dang-ky" class="text-white/50 hover:text-vred text-sm transition-colors">Đăng ký</a></li>
+        </ul>
+      </div>
+
+      <!-- Liên hệ -->
+      <div id="lien-he-info">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Liên hệ &amp; Hỗ trợ</h4>
+        <div class="space-y-3">
+          <div class="text-white/70 text-sm">
+            <div class="font-semibold text-white mb-0.5">Đ/c Mai Ngọc Minh</div>
+            <div class="text-white/50">Phòng Nhân sự · Tổng Công ty Mạng lưới</div>
+          </div>
+          <a href="tel:0989208017" class="flex items-center gap-2 text-white/70 hover:text-vred text-sm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i> 0989 208 017
+          </a>
+          <a href="mailto:minhmn@viettel.com.vn" class="flex items-center gap-2 text-white/70 hover:text-vred text-sm transition-colors break-all">
+            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> minhmn@viettel.com.vn
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-white/30 text-xs">© 2026 Viettel Networks (VTNet) — Phòng Nhân sự. Chương trình đào tạo nội bộ.</p>
+      <div class="flex gap-4">
+        <!-- [CẦN BỔ SUNG: Link chính sách bảo mật / điều khoản nội bộ VTNet] -->
+        <span class="text-white/20 text-xs italic">Chính sách bảo mật · Điều khoản sử dụng</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- D.11 — STICKY CTA BAR                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="sticky-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t-2 border-vred shadow-[0_-4px_24px_rgba(0,0,0,0.12)] px-4 py-3" role="complementary" aria-label="Đăng ký nhanh">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 text-sm">
+      <i data-lucide="alarm-clock" class="w-5 h-5 text-vred flex-shrink-0"></i>
+      <span class="text-vgray1 font-medium hidden sm:block">Đăng ký khóa học AI · Hạn <strong class="text-vblack">06/05/2026</strong></span>
+      <span class="text-vgray1 font-medium sm:hidden">Hạn <strong class="text-vblack">06/05</strong></span>
+    </div>
+    <a href="#dang-ky" class="inline-flex items-center gap-1.5 bg-vred hover:bg-vred-dark text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:scale-[1.02] shadow-cta flex-shrink-0">
+      Đăng ký ngay <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+</div>
+
+<!-- FOMO Toast -->
+<div id="fomo-toast" class="fixed bottom-20 right-4 z-40 bg-white border border-vgray3 rounded-2xl shadow-card px-4 py-3 max-w-[280px]" role="status" aria-live="polite">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 bg-vred/10 rounded-full flex items-center justify-center text-sm flex-shrink-0" id="fomo-avatar">👤</div>
+    <div class="text-xs">
+      <div id="fomo-text" class="font-semibold text-vblack"></div>
+      <div class="text-vgray2">vừa đăng ký tham gia · <span class="text-vred font-medium">vừa xong</span></div>
+    </div>
+    <button onclick="document.getElementById('fomo-toast').classList.remove('visible')" class="text-vgray3 hover:text-vgray1 ml-1 flex-shrink-0" aria-label="Đóng thông báo">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<script>
+// ── Init Lucide icons ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide) lucide.createIcons();
+
+  // ── Nav scroll shadow & sticky bar ──────────────────────
+  const nav = document.getElementById('nav');
+  const stickyBar = document.getElementById('sticky-bar');
+  const hero = document.getElementById('gioi-thieu');
+
+  const navObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) {
+        nav.classList.add('shadow-nav');
+        stickyBar.classList.add('visible');
+      } else {
+        nav.classList.remove('shadow-nav');
+        stickyBar.classList.remove('visible');
+      }
+    },
+    { threshold: 0 }
+  );
+  navObserver.observe(hero);
+
+  // ── Hamburger ───────────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburgerIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburgerIcon.setAttribute('data-lucide', 'menu');
+      lucide.createIcons();
+    });
+  });
+
+  // ── Reveal on scroll ────────────────────────────────────
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // ── Counter / count-up ──────────────────────────────────
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(
+    (entries) => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const isDecimal = el.dataset.decimal !== undefined;
+        const duration = 1400;
+        const start = performance.now();
+        const animate = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = eased * target;
+          el.textContent = isDecimal ? value.toFixed(1) : Math.floor(value);
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = isDecimal ? target.toFixed(1) : target;
+        };
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(el);
+      }
+    }),
+    { threshold: 0.5 }
+  );
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ── Countdown ───────────────────────────────────────────
+  const deadline = new Date('2026-05-06T23:59:59+07:00').getTime();
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = deadline - now;
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => { document.getElementById(id).textContent = '00'; });
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── FAQ Accordion ────────────────────────────────────────
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon.open').forEach(i => i.classList.remove('open'));
+      document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded','false'));
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── Form submit ──────────────────────────────────────────
+  const form = document.getElementById('reg-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const formMsg = document.getElementById('form-msg');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const maNv = document.getElementById('ma-nv').value.trim();
+    const hoTen = document.getElementById('ho-ten').value.trim();
+
+    if (!maNv || !hoTen) {
+      formMsg.textContent = '⚠️ Vui lòng điền đầy đủ Mã nhân viên và Họ tên.';
+      formMsg.className = 'text-center text-sm mt-3 text-red-400';
+      formMsg.classList.remove('hidden');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<svg class="animate-spin w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="60" stroke-dashoffset="20"/></svg>Đang gửi...';
+
+    // Simulate submit — Thay bằng fetch() POST đến API thực tế
+    setTimeout(() => {
+      submitBtn.innerHTML = '<span>✅ Đăng ký thành công!</span>';
+      submitBtn.className = submitBtn.className.replace('bg-vred hover:bg-vred-dark', 'bg-green-600');
+      formMsg.textContent = `Cảm ơn ${hoTen}! Chúng tôi sẽ liên hệ xác nhận sớm. Hẹn gặp ngày 08/05/2026! 🎉`;
+      formMsg.className = 'text-center text-sm mt-3 text-green-400';
+      formMsg.classList.remove('hidden');
+      form.reset();
+    }, 1200);
+  });
+
+  // ── FOMO Toast ───────────────────────────────────────────
+  const fomoNames = ['Nguyễn T. Hương', 'Trần Văn Minh', 'Lê Thị Lan', 'Phạm Đức Thắng', 'Vũ Thị Thu', 'Đặng Văn Nam', 'Bùi T. Phương'];
+  const fomoToast = document.getElementById('fomo-toast');
+  const fomoText = document.getElementById('fomo-text');
+  let fomoIndex = 0;
+
+  function showFomo() {
+    fomoText.textContent = fomoNames[fomoIndex % fomoNames.length];
+    fomoIndex++;
+    fomoToast.classList.add('visible');
+    setTimeout(() => fomoToast.classList.remove('visible'), 4000);
+  }
+
+  // Start after 5s, then every 18s
+  setTimeout(() => {
+    showFomo();
+    setInterval(showFomo, 18000);
+  }, 5000);
+});
+</script>
+
+</body>
+</html>
